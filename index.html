@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Mayhem | Rewards Bot Dashboard</title>
+    <meta name="description" content="Live dashboard for Pre-Mayhem rewards bot - automated buybacks and token rewards for holders">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <h1>Pre-Mayhem</h1>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Hero Stats -->
+            <section class="hero-section">
+                <div class="hero-card">
+                    <div class="hero-content">
+                        <h2>Automated Rewards Bot</h2>
+                        <p>Buybacks & token rewards for loyal holders</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Countdown Timers -->
+            <section class="countdown-section">
+                <div class="countdown-card buy-card">
+                    <div class="card-header">
+                        <div class="card-icon buy-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">
+                            <h3>Next Buyback</h3>
+                            <span class="interval" id="buyInterval">Every 1h</span>
+                        </div>
+                    </div>
+                    <div class="countdown-display">
+                        <div class="countdown-timer" id="buyCountdown">
+                            <div class="time-segment">
+                                <span class="time-value" id="buyHours">00</span>
+                                <span class="time-label">HRS</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-segment">
+                                <span class="time-value" id="buyMinutes">00</span>
+                                <span class="time-label">MIN</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-segment">
+                                <span class="time-value" id="buySeconds">00</span>
+                                <span class="time-label">SEC</span>
+                            </div>
+                        </div>
+                        <div class="progress-ring" id="buyProgress">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="progress-bg" cx="50" cy="50" r="45"/>
+                                <circle class="progress-bar buy-progress" cx="50" cy="50" r="45" id="buyProgressBar"/>
+                            </svg>
+                            <span class="progress-percent" id="buyPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="status-indicator" id="buyStatus">
+                            <span class="indicator-dot"></span>
+                            <span>Waiting</span>
+                        </div>
+                        <a class="tx-link" id="lastBuyTx" href="#" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                            <span>Last TX</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="countdown-card reward-card">
+                    <div class="card-header">
+                        <div class="card-icon reward-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="8" r="6"/>
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">
+                            <h3>Next Reward</h3>
+                            <span class="interval" id="rewardInterval">Every 2h</span>
+                        </div>
+                    </div>
+                    <div class="countdown-display">
+                        <div class="countdown-timer" id="rewardCountdown">
+                            <div class="time-segment">
+                                <span class="time-value" id="rewardHours">00</span>
+                                <span class="time-label">HRS</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-segment">
+                                <span class="time-value" id="rewardMinutes">00</span>
+                                <span class="time-label">MIN</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-segment">
+                                <span class="time-value" id="rewardSeconds">00</span>
+                                <span class="time-label">SEC</span>
+                            </div>
+                        </div>
+                        <div class="progress-ring" id="rewardProgress">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="progress-bg" cx="50" cy="50" r="45"/>
+                                <circle class="progress-bar reward-progress" cx="50" cy="50" r="45" id="rewardProgressBar"/>
+                            </svg>
+                            <span class="progress-percent" id="rewardPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="status-indicator" id="rewardStatus">
+                            <span class="indicator-dot"></span>
+                            <span>Waiting</span>
+                        </div>
+                        <a class="tx-link" id="lastRewardTx" href="#" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                            <span>Last TX</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>Holder Eligibility</h4>
+                        <p>Wallets 90+ days old with continuous holding qualify for rewards</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 6l-9.5 9.5-5-5L1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>Automatic Buybacks</h4>
+                        <p>Regular SOL buybacks create consistent buying pressure</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>On-Chain Verified</h4>
+                        <p>All transactions verifiable on Solscan explorer</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <div class="alert alert-warning" id="dryRunAlert" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>DRY RUN MODE - No real transactions are being executed</span>
+            </div>
+
+            <div class="alert alert-danger" id="safeModeAlert" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="safeModeReason">Bot is in safe mode</span>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Solana • Updated <span id="lastUpdate">--</span></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
